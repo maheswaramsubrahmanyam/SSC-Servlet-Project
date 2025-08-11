@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Learning - SSC Student Service Community</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .auth-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 100px;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Learning Categories */
+        .learning-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .category-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .category-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .category-header {
+            padding: 2rem;
+            text-align: center;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+        }
+
+        .category-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .category-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .category-subtitle {
+            opacity: 0.9;
+            font-size: 0.9rem;
+        }
+
+        .category-content {
+            padding: 1.5rem;
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: #f0f0f0;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 4px;
+            transition: width 0.3s ease;
+        }
+
+        .progress-text {
+            display: flex;
+            justify-content: space-between;
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .course-list {
+            list-style: none;
+        }
+
+        .course-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #eee;
+        }
+
+        .course-item:last-child {
+            border-bottom: none;
+        }
+
+        .course-info {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+        }
+
+        .course-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .course-details h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.2rem;
+        }
+
+        .course-details p {
+            font-size: 0.8rem;
+            color: #666;
+        }
+
+        .course-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .status-completed {
+            background: #e8f5e8;
+            color: #2e7d32;
+        }
+
+        .status-in-progress {
+            background: #fff3e0;
+            color: #f57c00;
+        }
+
+        .status-not-started {
+            background: #f0f0f0;
+            color: #666;
+        }
+
+        .start-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 1rem;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Featured Courses */
+        .featured-courses {
+            margin-top: 4rem;
+        }
+
+        .section-title {
+            text-align: center;
+            color: white;
+            font-size: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+        }
+
+        .course-image {
+            height: 200px;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .course-card:hover .course-image img {
+            transform: scale(1.1);
+        }
+
+        .course-content {
+            padding: 1.5rem;
+        }
+
+        .course-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .course-description {
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.5;
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: #888;
+        }
+
+        .course-duration {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .course-level {
+            padding: 0.3rem 0.8rem;
+            background: #f0f0f0;
+            border-radius: 15px;
+            font-size: 0.8rem;
+        }
+
+        .enroll-btn {
+            width: 100%;
+            padding: 1rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .enroll-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .learning-categories {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://res.cloudinary.com/divvthkh8/image/upload/v1754664754/SSClogo_h6ao2r-removebg-preview_ydrf3h.png" alt="SSC Logo">
+            Student Service Community
+        </div>
+        <ul class="nav-links">
+            <li><a href="index2.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+            <li><a href="jobs.html"><i class="fas fa-briefcase"></i> Jobs</a></li>
+            <li><a href="learning.html"><i class="fas fa-graduation-cap"></i> Learning</a></li>
+            <li><a href="mentors.html"><i class="fas fa-chalkboard-teacher"></i> Mentors</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="userprofile.html"><i class="fas fa-info-user"></i> Profile</a></li>
+        </ul>
+        
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1><i class="fas fa-graduation-cap"></i> Learning Center</h1>
+            <p>Master programming languages and advance your career</p>
+        </div>
+
+        <!-- Learning Categories -->
+        <div class="learning-categories">
+            <div class="category-card" onclick="openCourse('python')">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fab fa-python"></i>
+                    </div>
+                    <h3 class="category-title">Python Programming</h3>
+                    <p class="category-subtitle">Learn Python from basics to advanced</p>
+                </div>
+                <div class="category-content">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 75%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Progress</span>
+                        <span>75% Complete</span>
+                    </div>
+                    <ul class="course-list">
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #3776ab;">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>Python Basics</h4>
+                                    <p>Variables, loops, functions</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-completed">Completed</span>
+                        </li>
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #3776ab;">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>Data Structures</h4>
+                                    <p>Lists, dictionaries, sets</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-in-progress">In Progress</span>
+                        </li>
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #3776ab;">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>Advanced Python</h4>
+                                    <p>OOP, decorators, generators</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-not-started">Not Started</span>
+                        </li>
+                    </ul>
+                    <button class="start-btn">Continue Learning</button>
+                </div>
+            </div>
+
+            <div class="category-card" onclick="openCourse('java')">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fab fa-java"></i>
+                    </div>
+                    <h3 class="category-title">Java Programming</h3>
+                    <p class="category-subtitle">Master Java development</p>
+                </div>
+                <div class="category-content">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 45%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Progress</span>
+                        <span>45% Complete</span>
+                    </div>
+                    <ul class="course-list">
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #f89820;">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>Java Fundamentals</h4>
+                                    <p>Syntax, variables, control flow</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-completed">Completed</span>
+                        </li>
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #f89820;">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>Object-Oriented Programming</h4>
+                                    <p>Classes, inheritance, polymorphism</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-in-progress">In Progress</span>
+                        </li>
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #f89820;">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>Java Collections</h4>
+                                    <p>Lists, maps, streams</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-not-started">Not Started</span>
+                        </li>
+                    </ul>
+                    <button class="start-btn">Continue Learning</button>
+                </div>
+            </div>
+
+            <div class="category-card" onclick="openCourse('c')">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3 class="category-title">C Programming</h3>
+                    <p class="category-subtitle">Learn C programming language</p>
+                </div>
+                <div class="category-content">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 30%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Progress</span>
+                        <span>30% Complete</span>
+                    </div>
+                    <ul class="course-list">
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #659ad2;">
+                                    <i class="fas fa-check"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>C Basics</h4>
+                                    <p>Variables, operators, control structures</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-completed">Completed</span>
+                        </li>
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #659ad2;">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>Functions & Arrays</h4>
+                                    <p>Function definition, array manipulation</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-in-progress">In Progress</span>
+                        </li>
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #659ad2;">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>Pointers & Memory</h4>
+                                    <p>Pointer arithmetic, memory management</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-not-started">Not Started</span>
+                        </li>
+                    </ul>
+                    <button class="start-btn">Continue Learning</button>
+                </div>
+            </div>
+
+            <div class="category-card" onclick="openCourse('cpp')">
+                <div class="category-header">
+                    <div class="category-icon">
+                        <i class="fas fa-copyright"></i>
+                    </div>
+                    <h3 class="category-title">C++ Programming</h3>
+                    <p class="category-subtitle">Advanced C++ development</p>
+                </div>
+                <div class="category-content">
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 20%"></div>
+                    </div>
+                    <div class="progress-text">
+                        <span>Progress</span>
+                        <span>20% Complete</span>
+                    </div>
+                    <ul class="course-list">
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #00599c;">
+                                    <i class="fas fa-play"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>C++ Fundamentals</h4>
+                                    <p>Classes, objects, inheritance</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-in-progress">In Progress</span>
+                        </li>
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #00599c;">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>STL & Templates</h4>
+                                    <p>Standard template library</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-not-started">Not Started</span>
+                        </li>
+                        <li class="course-item">
+                            <div class="course-info">
+                                <div class="course-icon" style="background: #00599c;">
+                                    <i class="fas fa-lock"></i>
+                                </div>
+                                <div class="course-details">
+                                    <h4>Advanced C++</h4>
+                                    <p>Smart pointers, move semantics</p>
+                                </div>
+                            </div>
+                            <span class="course-status status-not-started">Not Started</span>
+                        </li>
+                    </ul>
+                    <button class="start-btn">Continue Learning</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Featured Courses -->
+        <div class="featured-courses">
+            <h2 class="section-title">Featured Courses</h2>
+            <div class="courses-grid">
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1526379095098-d400fd0bf935?w=400&h=250&fit=crop" alt="Web Development">
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Web Development Bootcamp</h3>
+                        <p class="course-description">Learn HTML, CSS, JavaScript and build modern websites from scratch.</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>12 weeks</span>
+                            </div>
+                            <span class="course-level">Beginner</span>
+                        </div>
+                        <button class="enroll-btn" onclick="enrollCourse('Web Development Bootcamp')">
+                            <i class="fas fa-play"></i> Start Learning
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1517077304055-6e89abbf09b0?w=400&h=250&fit=crop" alt="Machine Learning">
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Machine Learning Fundamentals</h3>
+                        <p class="course-description">Introduction to ML algorithms and data science concepts.</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>8 weeks</span>
+                            </div>
+                            <span class="course-level">Intermediate</span>
+                        </div>
+                        <button class="enroll-btn" onclick="enrollCourse('Machine Learning Fundamentals')">
+                            <i class="fas fa-play"></i> Start Learning
+                        </button>
+                    </div>
+                </div>
+
+                <div class="course-card">
+                    <div class="course-image">
+                        <img src="https://images.unsplash.com/photo-1555066931-4365d14bab8c?w=400&h=250&fit=crop" alt="Database Design">
+                    </div>
+                    <div class="course-content">
+                        <h3 class="course-title">Database Design & SQL</h3>
+                        <p class="course-description">Master database design principles and SQL querying.</p>
+                        <div class="course-meta">
+                            <div class="course-duration">
+                                <i class="fas fa-clock"></i>
+                                <span>6 weeks</span>
+                            </div>
+                            <span class="course-level">Beginner</span>
+                        </div>
+                        <button class="enroll-btn" onclick="enrollCourse('Database Design & SQL')">
+                            <i class="fas fa-play"></i> Start Learning
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function openCourse(language) {
+            alert(`Opening ${language.toUpperCase()} course will be implemented with Java servlets!`);
+        }
+
+        function enrollCourse(courseName) {
+            alert(`Enrollment for ${courseName} will be implemented with Java servlets!`);
+        }
+
+        // Progress tracking functionality
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('click', function() {
+                // Add visual feedback
+                this.style.transform = 'scale(0.98)';
+                setTimeout(() => {
+                    this.style.transform = 'translateY(-10px)';
+                }, 150);
+            });
+        });
+    </script>
+</body>
+</html>

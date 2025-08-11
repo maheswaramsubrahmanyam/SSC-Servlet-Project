@@ -1,0 +1,648 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobs - SSC Student Service Community</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 1rem 2rem;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 70px;
+            width: auto;
+            margin-right: 10px;
+            border-radius: 5px;
+        }
+
+        .nav-links {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+        }
+
+        .nav-links a:hover {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .nav-controls {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .auth-btn {
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .auth-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        /* Main Content */
+        .main-content {
+            margin-top: 100px;
+            padding: 2rem;
+            min-height: 100vh;
+        }
+
+        .page-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            color: white;
+        }
+
+        .page-header h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .page-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        /* Search and Filter */
+        .search-filter {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-box {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .search-input {
+            flex: 1;
+            min-width: 300px;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            background: white;
+        }
+
+        .filter-btn {
+            padding: 1rem 2rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .filter-tags {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-tag {
+            padding: 0.5rem 1rem;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+
+        .filter-tag.active,
+        .filter-tag:hover {
+            background: white;
+            color: #667eea;
+        }
+
+        /* Jobs Grid */
+        .jobs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .job-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .job-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        .job-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid #eee;
+        }
+
+        .job-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            color: #333;
+        }
+
+        .company-name {
+            color: #667eea;
+            font-weight: 500;
+            margin-bottom: 1rem;
+        }
+
+        .job-meta {
+            display: flex;
+            gap: 2rem;
+            font-size: 0.9rem;
+            color: #666;
+            flex-wrap: wrap;
+        }
+
+        .job-meta-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .job-content {
+            padding: 1.5rem;
+        }
+
+        .job-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .job-tags {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+
+        .job-tag {
+            padding: 0.3rem 0.8rem;
+            background: #f0f0f0;
+            color: #666;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+        }
+
+        .job-actions {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .apply-btn {
+            flex: 1;
+            padding: 1rem;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .apply-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .save-btn {
+            padding: 1rem;
+            background: transparent;
+            color: #667eea;
+            border: 2px solid #667eea;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .save-btn:hover {
+            background: #667eea;
+            color: white;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+            }
+
+            .nav-links {
+                display: none;
+            }
+
+            .page-header h1 {
+                font-size: 2rem;
+            }
+
+            .jobs-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-input {
+                min-width: auto;
+            }
+
+            .job-meta {
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="logo">
+            <img src="https://res.cloudinary.com/divvthkh8/image/upload/v1754664754/SSClogo_h6ao2r-removebg-preview_ydrf3h.png" alt="SSC Logo">
+            Student Service Community
+        </div>
+        <ul class="nav-links">
+            <li><a href="index2.html"><i class="fas fa-home"></i> Home</a></li>
+            <li><a href="events.html"><i class="fas fa-calendar-alt"></i> Events</a></li>
+            <li><a href="jobs.html"><i class="fas fa-briefcase"></i> Jobs</a></li>
+            <li><a href="learning.html"><i class="fas fa-graduation-cap"></i> Learning</a></li>
+            <li><a href="mentors.html"><i class="fas fa-chalkboard-teacher"></i> Mentors</a></li>
+            <li><a href="about.html"><i class="fas fa-info-circle"></i> About</a></li>
+            <li><a href="userprofile.html"><i class="fas fa-info-user"></i> Profile</a></li>
+        </ul>
+        
+    </nav>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <div class="page-header">
+            <h1><i class="fas fa-briefcase"></i> Job Opportunities</h1>
+            <p>Find your dream job in the tech industry</p>
+        </div>
+
+        <!-- Search and Filter -->
+        <div class="search-filter">
+            <div class="search-box">
+                <input type="text" class="search-input" placeholder="Search jobs, companies, or skills...">
+                <button class="filter-btn">
+                    <i class="fas fa-search"></i> Search
+                </button>
+            </div>
+            <div class="filter-tags">
+                <span class="filter-tag active">All Jobs</span>
+                <span class="filter-tag">Full-time</span>
+                <span class="filter-tag">Part-time</span>
+                <span class="filter-tag">Internship</span>
+                <span class="filter-tag">Remote</span>
+                <span class="filter-tag">Entry Level</span>
+                <span class="filter-tag">Senior</span>
+            </div>
+        </div>
+
+        <!-- Jobs Grid -->
+        <div class="jobs-grid">
+            <div class="job-card">
+                <div class="job-header">
+                    <h3 class="job-title">Software Developer</h3>
+                    <div class="company-name">TechCorp Solutions</div>
+                    <div class="job-meta">
+                        <div class="job-meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>New York, NY</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>$80k - $120k</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-content">
+                    <p class="job-description">Join our team as a full-stack developer. Experience with React, Node.js, and cloud technologies required. Build scalable applications and work with cutting-edge technologies.</p>
+                    <div class="job-tags">
+                        <span class="job-tag">React</span>
+                        <span class="job-tag">Node.js</span>
+                        <span class="job-tag">JavaScript</span>
+                        <span class="job-tag">AWS</span>
+                    </div>
+                    <div class="job-actions">
+                        <button class="apply-btn" onclick="applyForJob('Software Developer')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                        <button class="save-btn">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <h3 class="job-title">Data Scientist</h3>
+                    <div class="company-name">AI Innovations Inc</div>
+                    <div class="job-meta">
+                        <div class="job-meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>San Francisco, CA</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>$100k - $150k</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-content">
+                    <p class="job-description">Work on cutting-edge machine learning projects. Develop predictive models and analyze large datasets to drive business decisions.</p>
+                    <div class="job-tags">
+                        <span class="job-tag">Python</span>
+                        <span class="job-tag">TensorFlow</span>
+                        <span class="job-tag">SQL</span>
+                        <span class="job-tag">Statistics</span>
+                    </div>
+                    <div class="job-actions">
+                        <button class="apply-btn" onclick="applyForJob('Data Scientist')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                        <button class="save-btn">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <h3 class="job-title">Frontend Developer</h3>
+                    <div class="company-name">WebFlow Studios</div>
+                    <div class="job-meta">
+                        <div class="job-meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Remote</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>$70k - $100k</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-content">
+                    <p class="job-description">Create beautiful and responsive user interfaces. Work with modern frameworks and collaborate with design and backend teams.</p>
+                    <div class="job-tags">
+                        <span class="job-tag">Vue.js</span>
+                        <span class="job-tag">CSS3</span>
+                        <span class="job-tag">TypeScript</span>
+                        <span class="job-tag">UI/UX</span>
+                    </div>
+                    <div class="job-actions">
+                        <button class="apply-btn" onclick="applyForJob('Frontend Developer')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                        <button class="save-btn">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <h3 class="job-title">DevOps Engineer</h3>
+                    <div class="company-name">CloudTech Systems</div>
+                    <div class="job-meta">
+                        <div class="job-meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Austin, TX</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>$90k - $130k</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-content">
+                    <p class="job-description">Manage infrastructure and deployment pipelines. Ensure high availability and security of our cloud-based applications.</p>
+                    <div class="job-tags">
+                        <span class="job-tag">Docker</span>
+                        <span class="job-tag">Kubernetes</span>
+                        <span class="job-tag">AWS</span>
+                        <span class="job-tag">CI/CD</span>
+                    </div>
+                    <div class="job-actions">
+                        <button class="apply-btn" onclick="applyForJob('DevOps Engineer')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                        <button class="save-btn">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <h3 class="job-title">Mobile App Developer</h3>
+                    <div class="company-name">AppWorks Mobile</div>
+                    <div class="job-meta">
+                        <div class="job-meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Los Angeles, CA</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>$85k - $120k</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-content">
+                    <p class="job-description">Develop native and cross-platform mobile applications. Work on innovative features and optimize app performance.</p>
+                    <div class="job-tags">
+                        <span class="job-tag">React Native</span>
+                        <span class="job-tag">Swift</span>
+                        <span class="job-tag">Kotlin</span>
+                        <span class="job-tag">Firebase</span>
+                    </div>
+                    <div class="job-actions">
+                        <button class="apply-btn" onclick="applyForJob('Mobile App Developer')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                        <button class="save-btn">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="job-card">
+                <div class="job-header">
+                    <h3 class="job-title">Cybersecurity Analyst</h3>
+                    <div class="company-name">SecureNet Solutions</div>
+                    <div class="job-meta">
+                        <div class="job-meta-item">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Washington, DC</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-clock"></i>
+                            <span>Full-time</span>
+                        </div>
+                        <div class="job-meta-item">
+                            <i class="fas fa-dollar-sign"></i>
+                            <span>$95k - $140k</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="job-content">
+                    <p class="job-description">Protect our systems from cyber threats. Conduct security assessments and implement security measures.</p>
+                    <div class="job-tags">
+                        <span class="job-tag">Security</span>
+                        <span class="job-tag">Penetration Testing</span>
+                        <span class="job-tag">SIEM</span>
+                        <span class="job-tag">Compliance</span>
+                    </div>
+                    <div class="job-actions">
+                        <button class="apply-btn" onclick="applyForJob('Cybersecurity Analyst')">
+                            <i class="fas fa-paper-plane"></i> Apply Now
+                        </button>
+                        <button class="save-btn">
+                            <i class="fas fa-bookmark"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function applyForJob(jobTitle) {
+            alert(`Application for ${jobTitle} will be implemented with Java servlets!`);
+        }
+
+        // Filter functionality
+        document.querySelectorAll('.filter-tag').forEach(tag => {
+            tag.addEventListener('click', function() {
+                document.querySelectorAll('.filter-tag').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+                // Filter functionality can be implemented here
+            });
+        });
+
+        // Save job functionality
+        document.querySelectorAll('.save-btn').forEach(btn => {
+            btn.addEventListener('click', function() {
+                this.innerHTML = '<i class="fas fa-bookmark"></i>';
+                this.style.background = '#667eea';
+                this.style.color = 'white';
+                alert('Job saved to your profile!');
+            });
+        });
+    </script>
+</body>
+</html>
